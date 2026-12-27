@@ -1,0 +1,33 @@
+name: CI - Agente de IA para Seguros
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  tests:
+    name: Pruebas unitarias y casos funcionales
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ejecutar 64 pruebas unitarias (pytest)
+        run: pytest tests/ -v
+
+      - name: Ejecutar 12 casos funcionales (quality gate)
+        run: python tests/run_cases.py

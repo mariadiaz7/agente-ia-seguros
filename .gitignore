@@ -1,0 +1,18 @@
+# Secretos y variables de entorno (NUNCA subir a GitHub)
+.env
+**/.env
+!.env.example
+
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Archivos locales de ADK / SO
+.adk/
+**/.adk/
+.DS_Store
+Thumbs.db
